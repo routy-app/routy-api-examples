@@ -1,13 +1,15 @@
 # routy-api-examples
 
-The recommended way to call the Routy API — as a small pile of runnable scripts plus short docs. Copy, paste, run.
+Official examples and cheat sheet for the [Routy](https://routy.app) API — runnable Python scripts, curl commands, and `.http` files for authentication, reports, events, and bulk exports. Copy, paste, run.
 
 Not a replacement for the OpenAPI spec, just the fastest path to "I've seen this work."
+
+**About Routy** — Routy is an affiliate-tracking and analytics platform for publishers, networks, and media buyers. We integrate with the major affiliate software (Cellxpert, Income Access, HitPath, Everflow, and more) so you can pull clicks, conversions, and commission data from every partner through one API. Learn more at [routy.app](https://routy.app).
 
 ## Quickstart
 
 ```bash
-git clone https://github.com/your-org/routy-api-examples.git
+git clone https://github.com/<ORG>/routy-api-examples.git
 cd routy-api-examples
 cp .env.example .env           # paste your API token
 pip install -r requirements.txt
@@ -55,6 +57,19 @@ https://platform.routy.app/api
 
 Override with `ROUTY_API_BASE_URL` in `.env` for staging.
 
+## Learn more about Routy
+
+- **Marketing site** — [routy.app](https://routy.app)
+- **Platform login / sign-up** — [platform.routy.app](https://platform.routy.app)
+- **Product docs** — [docs.routy.app](https://platform.routy.app/docs)
+- **Get in touch** — [routy.app/contact](https://routy.app/contact)
+
+Don't have an account yet? Start a free trial at [routy.app](https://routy.app) — you'll be able to generate an API token from the dashboard and run these examples within a few minutes.
+
+## Contributing
+
+Spotted a gap, broken example, or endpoint we should cover? Open an issue or send a PR — we review them weekly. See something that surprised you in our API? Tell us; the goal of this repo is to pre-empt exactly those surprises.
+
 ## License
 
-MIT.
+MIT. Use the code however you want, including in production integrations.
