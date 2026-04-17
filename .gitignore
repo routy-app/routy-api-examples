@@ -7,3 +7,5 @@ __pycache__/
 *.csv
 *.zip
 downloads/
+# IDE HTTP client private env — never commit your token
+examples/http/http-client.private.env.json

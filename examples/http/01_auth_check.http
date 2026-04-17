@@ -1,0 +1,6 @@
+### Token sanity check + plan quotas
+# Select the "prod" environment. If this returns 200 with a quotas array,
+# your token works and you can try any other file.
+GET {{baseUrl}}/v1/my/limits
+Authorization: ApiKey {{token}}
+Accept: application/json

@@ -1,0 +1,15 @@
+### List affiliate accounts with program / software / network in one call
+GET {{baseUrl}}/v1/composites/accounts?offset=0&limit=50&sortBy=accountName
+Authorization: ApiKey {{token}}
+Accept: application/json
+
+### Filter: only Active accounts on a specific program
+# Replace 55 with a real programId.
+GET {{baseUrl}}/v1/composites/accounts?status=Active&affiliateProgramId=55&limit=25
+Authorization: ApiKey {{token}}
+Accept: application/json
+
+### Fuzzy search by account name
+GET {{baseUrl}}/v1/composites/accounts?term=casino&limit=10
+Authorization: ApiKey {{token}}
+Accept: application/json

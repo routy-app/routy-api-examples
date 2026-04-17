@@ -1,0 +1,11 @@
+### Daily metrics per account for April 2026, in USD
+# from/to are ISO UTC timestamps. Adjust the window for your data.
+GET {{baseUrl}}/v1/reports/account-daily-metrics?from=2026-04-01T00:00:00Z&to=2026-04-30T23:59:59Z&convertToCurrency=USD&limit=100&offset=0
+Authorization: ApiKey {{token}}
+Accept: application/json
+
+### Same window, filtered to specific accounts
+# Repeat the accountId parameter to filter by multiple accounts.
+GET {{baseUrl}}/v1/reports/account-daily-metrics?from=2026-04-01T00:00:00Z&to=2026-04-30T23:59:59Z&accountId=1234&accountId=5678&limit=100
+Authorization: ApiKey {{token}}
+Accept: application/json

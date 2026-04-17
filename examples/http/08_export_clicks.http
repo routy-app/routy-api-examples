@@ -1,0 +1,43 @@
+### 1. Submit click export
+# Captures the job id into {{jobId}} for the next two requests.
+# In production, add `"callbackUrl": "https://your-app/webhook"` and skip the poll.
+#
+# @name submitClickExport
+POST {{baseUrl}}/v1/clicks/export
+Authorization: ApiKey {{token}}
+Content-Type: application/json
+
+{
+  "from": "2026-04-10T00:00:00Z",
+  "to":   "2026-04-17T23:59:59Z",
+  "format": "csv"
+}
+
+> {%
+  const jobId = response.body.data?.id || response.body.id;
+  client.global.set("jobId", jobId);
+  client.log("jobId=" + jobId);
+%}
+
+### 2. Check job status
+# Run this repeatedly (every ~3 seconds) until status is Completed | Failed | Cancelled.
+GET {{baseUrl}}/v1/exports/{{jobId}}
+Authorization: ApiKey {{token}}
+Accept: application/json
+
+### 3. Download completed export
+# Only run this after status is Completed. The `downloadUri` in the response
+# is the signed URL your browser/fetch can hit to get the CSV.
+GET {{baseUrl}}/v1/exports/{{jobId}}/download
+Authorization: ApiKey {{token}}
+Accept: application/json
+
+### Cancel a running job (optional)
+GET {{baseUrl}}/v1/exports/{{jobId}}/cancel
+Authorization: ApiKey {{token}}
+Accept: application/json
+
+### List your recent export jobs
+GET {{baseUrl}}/v1/exports?offset=0&limit=20
+Authorization: ApiKey {{token}}
+Accept: application/json

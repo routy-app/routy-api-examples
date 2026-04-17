@@ -1,0 +1,11 @@
+### MonthEvent aggregates for the last ~6 months
+# Plan-gated: requires 'events' quota. Cheap — one tiny row per (account, month, eventType).
+GET {{baseUrl}}/v1/integrations/accounts/events/months?FromDay=2025-10-01&ToDay=2026-04-17&Offset=0&Limit=200
+Authorization: ApiKey {{token}}
+Accept: application/json
+
+### Filter by account
+# Replace 1234 with a real accountId.
+GET {{baseUrl}}/v1/integrations/accounts/events/months?FromDay=2025-10-01&ToDay=2026-04-17&AccountId=1234&Limit=200
+Authorization: ApiKey {{token}}
+Accept: application/json

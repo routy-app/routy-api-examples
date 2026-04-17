@@ -1,0 +1,11 @@
+### List brand links with attached tracker
+# The `accountTracker` field on each row is what you feed into your tracking URL.
+GET {{baseUrl}}/v1/composites/accounts/links?offset=0&limit=25&sortBy=-createdAt
+Authorization: ApiKey {{token}}
+Accept: application/json
+
+### Fetch one link by id
+# Replace 9001 with a real link id from the previous response.
+GET {{baseUrl}}/v1/composites/accounts/links/9001
+Authorization: ApiKey {{token}}
+Accept: application/json

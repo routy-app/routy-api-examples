@@ -1,0 +1,12 @@
+### TrackerEvent rows (7-day window)
+# PascalCase params + YYYY-MM-DD dates. Offset/Limit paging — no cursor needed.
+# Plan-gated: requires 'events' and 'affiliate-trackers' quotas.
+GET {{baseUrl}}/v1/integrations/accounts/events/trackers?FromDay=2026-04-10&ToDay=2026-04-17&Offset=0&Limit=50
+Authorization: ApiKey {{token}}
+Accept: application/json
+
+### Filter by a specific tracker
+# Replace 5123 with a real accountTrackerId (from example 03).
+GET {{baseUrl}}/v1/integrations/accounts/events/trackers?FromDay=2026-04-10&ToDay=2026-04-17&AccountTrackerId=5123&Limit=50
+Authorization: ApiKey {{token}}
+Accept: application/json

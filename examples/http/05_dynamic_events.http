@@ -1,0 +1,40 @@
+### First page of DynamicEvent — sort by Id desc, no cursor
+# Note: event endpoints use PascalCase params and day-granular dates (YYYY-MM-DD).
+# Plan-gated: requires the 'dynamic_events' quota.
+#
+# @name firstPage
+GET {{baseUrl}}/v1/integrations/accounts/events/dynamic?FromDay=2026-04-10&ToDay=2026-04-17&Limit=100&OrderBy.Column=Id&OrderBy.Dir=Descending
+Authorization: ApiKey {{token}}
+Accept: application/json
+
+> {%
+  // Capture the smallest id on this page as the next cursor.
+  // JetBrains HTTP Client syntax; VS Code REST Client uses {{firstPage.response.body.$.data[*].id}}
+  // but only JetBrains can compute min() inline — VS Code users: copy the min id manually into the next request.
+  const rows = response.body.data || [];
+  if (rows.length) {
+    let minId = rows[0].id;
+    for (const r of rows) { if (r.id != null && r.id < minId) minId = r.id; }
+    client.global.set("lastId", String(minId));
+    client.log("Next cursor LastId=" + minId);
+  }
+%}
+
+### Next page — add LastId cursor
+# Returns rows with Id < LastId. Repeat this request; the post-response script
+# above updates `lastId` each time, so just keep clicking run.
+GET {{baseUrl}}/v1/integrations/accounts/events/dynamic?FromDay=2026-04-10&ToDay=2026-04-17&Limit=100&OrderBy.Column=Id&OrderBy.Dir=Descending&LastId={{lastId}}
+Authorization: ApiKey {{token}}
+Accept: application/json
+
+> {%
+  const rows = response.body.data || [];
+  if (rows.length) {
+    let minId = rows[0].id;
+    for (const r of rows) { if (r.id != null && r.id < minId) minId = r.id; }
+    client.global.set("lastId", String(minId));
+    client.log("Next cursor LastId=" + minId);
+  } else {
+    client.log("Empty page — done.");
+  }
+%}
